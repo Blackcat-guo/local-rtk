@@ -1,0 +1,49 @@
+{
+  "name": "local-rtk",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "RTK",
+      "en": "RTK"
+    },
+    "icon": "bolt",
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "open-rtk-settings",
+          "label": {
+            "zh": "RTK 设置",
+            "en": "RTK"
+          },
+          "icon": "wrench"
+        }
+      ],
+      "panels": [
+        {
+          "id": "rtk-settings",
+          "title": {
+            "zh": "RTK 设置",
+            "en": "RTK Settings"
+          },
+          "icon": "wrench",
+          "placement": [
+            "session.tab",
+            "features"
+          ]
+        }
+      ]
+    }
+  }
+}
