@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "RTK",
+    "description": "Show the local rtk CLI status, token-savings statistics from `rtk gain`, and rtk behavior switches.",
+    "detail": "Adds a sidebar entry and a full panel backed by the local rtk CLI. Statistics are read from `rtk gain --all --format json`; switches edit only their own key in rtk's config.toml after a backup."
+  }
+}

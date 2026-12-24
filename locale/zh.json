@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "RTK",
+    "description": "展示本机 rtk CLI 状态、`rtk gain` 节省统计与 rtk 行为开关。",
+    "detail": "在侧栏增加入口与完整面板，数据由本机 rtk CLI 提供：统计来自 `rtk gain --all --format json`，开关只改写 rtk config.toml 中对应的键，写入前自动备份。"
+  }
+}
