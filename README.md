@@ -48,7 +48,7 @@ Host 半（`lib/index.js`）在 `webServer` 上注册两个精确 POST 路由，
 
 约束：
 
-- 配置文件路径按 rtk 自身规则解析：Windows `%APPDATA%\rtk\config.toml`（rtk 1.4.0 在 Windows 上通过 Known Folder API 定位 roaming AppData，正常环境即 `%APPDATA%\rtk\config.toml`；本插件在取不到 `APPDATA` 时回退到 `~\AppData\Roaming\rtk\config.toml`），macOS `~/Library/Application Support/rtk/config.toml`，Linux `$XDG_CONFIG_HOME/rtk/config.toml`（默认 `~/.config/rtk/config.toml`）。
+- 配置文件路径按本机 rtk 实际使用的规则解析：Windows 上观测到 rtk 1.4.0 使用 `%APPDATA%\rtk\config.toml`（本插件在取不到 `APPDATA` 时回退到 `~\AppData\Roaming\rtk\config.toml`）；macOS `~/Library/Application Support/rtk/config.toml`；Linux `$XDG_CONFIG_HOME/rtk/config.toml`（默认 `~/.config/rtk/config.toml`）。
 - 只改写目标小节里的目标键，其余行（含注释、数组、行尾注释、CRLF）原样保留。
 - 写入前把原文件复制为 `config.toml.bak`；值未变化时不写盘、不产生备份。
 - 读取状态（打开面板、插件加载）从不写配置、不创建配置；只有用户显式切换开关且配置尚不存在时，才调用 `rtk config --create` 让 rtk 自己生成默认配置。`config --create` 失败（返回非成功结果）时插件不写盘，返回 `config-create-failed` 与底层 `failure`，面板显示错误；若文件刚刚被 rtk 创建而请求值本就等于默认值，则返回 `created: true, changed: false`（文件已创建、值未改写）。
@@ -61,15 +61,15 @@ Host 半（`lib/index.js`）在 `webServer` 上注册两个精确 POST 路由，
 ## 更新渠道（GitHub）与已知限制
 
 - `package.json` 的 `repository` 指向 <https://github.com/Blackcat-guo/local-rtk>，仓库 `origin` 保持为同一地址；本插件不实现、也不声称任何上游自动检查更新能力。
-- 插件的更新能力由 DSH 插件管理器决定：只有以 `github:Blackcat-guo/local-rtk#<40 位完整 commit>` 安装的依赖会被归类为 `git` 更新来源，之后需由用户手动触发更新；`branch`/`tag`/版本范围/本地链接安装不会被自动更新。
-- 发布与升级：v0.3.0 已提交并推送到 <https://github.com/Blackcat-guo/local-rtk> 的 `main`。安装或升级时，把 `github:Blackcat-guo/local-rtk#<目标提交的 40 位完整 commit>` 交给 DSH 插件管理；更新由用户手动触发并指向新的目标提交。仅推送新 commit 到 `main` 不会让已安装的旧 pin 自动升级，`branch`/`tag`/版本范围/本地链接安装也不会进入自动更新渠道。
+- 插件的更新能力由 DSH 插件管理器决定：只有以 `github:Blackcat-guo/local-rtk#<40 位完整 commit>` 安装的依赖会被归类为 `git` 更新来源（即 DSH 的 git 更新渠道），之后需由用户手动触发更新；`branch`/`tag`/版本范围/本地链接安装不会被自动更新。
+- 发布与升级：v0.3.0 已提交并推送到 <https://github.com/Blackcat-guo/local-rtk> 的 `main`。当前交付实例已由 DSH 官方插件管理器按固定到 GitHub 完整 commit 的依赖安装并加载，不是 `link:` 本地符号链接。安装或升级时，把 `github:Blackcat-guo/local-rtk#<目标提交的 40 位完整 commit>` 交给 DSH 插件管理；更新由用户手动触发并指向新的目标提交。仅推送新 commit 到 `main` 不会让已安装的旧 pin 自动升级，`branch`/`tag`/版本范围/本地链接安装也不会进入自动更新渠道。
 - 插件不会自行改 DSH 安装目录、不会申请版本豁免、不依赖 `dshGo`。
 
 ## 测试
 
 ```sh
 node --test test/       # 47 个用例：TOML、rtk 调用与降级、桥接守卫、打包与客户端注册
-node --check lib/index.js lib/client.js lib/bridge.js lib/rtk.js lib/toml.js
+npm run check           # 逐个检查 Host/Client 入口的语法
 ```
 
 其中 `live:` 用例会调用本机真实 `rtk gain --all --format json`，未安装 rtk 时自动跳过。
