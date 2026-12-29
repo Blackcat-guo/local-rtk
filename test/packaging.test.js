@@ -15,7 +15,7 @@ test('package.json is a native DSH bundle manifest without dshGo', () => {
   assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
   assert.equal(pkg.type, 'module');
   assert.equal(pkg.main, './lib/index.js');
-  assert.equal(pkg.engines.dsh, '^0.3.0-rc.4');
+  assert.equal(pkg.engines.dsh, '>=0.3.0-rc.4 <0.5.0-0');
   assert.equal('dshGo' in pkg, false);
   assert.equal('dependencies' in pkg, false);
   assert.equal('devDependencies' in pkg, false);
@@ -123,7 +123,7 @@ test('host entry registers both bridge routes through webServer and disposes the
   assert.deepEqual(registered.map((route) => typeof route.handler), ['function', 'function']);
   for (const dispose of cleanups) if (typeof dispose === 'function') dispose();
   assert.equal(registered.length, 0);
-  assert.deepEqual(admitContextCalls, [['connection.authentication']]);
+  assert.deepEqual(admitContextCalls, [['connection:authentication'], ['connection.authentication']]);
 });
 
 test('host entry adopts the connection service when the host provides it', async () => {
@@ -152,8 +152,8 @@ test('host entry adopts the connection service when the host provides it', async
       return fn();
     },
     inject(names, callback) {
-      assert.deepEqual(names, ['connection.authentication']);
-      callback(actx);
+      assert.ok(names[0] === 'connection:authentication' || names[0] === 'connection.authentication');
+      if (names[0] === 'connection:authentication') callback(actx);
     },
   };
   mod.apply({

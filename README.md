@@ -2,7 +2,7 @@
 
 在 [DeepSeek Harness](https://github.com/deepseek-ai/DeepSeek-Harness) Desktop 中展示本机 [RTK](https://github.com/rtk-ai/rtk)（Rust Token Killer）的状态与 token 节省统计，并提供 rtk 行为开关。数据全部来自本机 `rtk` 可执行文件，插件不伪造、不快照、不硬编码任何数字。
 
-- 适用宿主：DSH Desktop `0.3.0-rc.4` 起（`engines.dsh: "^0.3.0-rc.4"`，已在 `0.3.0-rc.5` 上实测，未申请版本豁免）
+- 适用宿主：DSH Desktop `0.3.0-rc.4` 至 `0.4.x`（`engines.dsh: ">=0.3.0-rc.4 <0.5.0-0"`，已在 `0.4.0-rc.2` 上验证加载，未申请版本豁免）
 - 适用 rtk：`1.4.0`（面板按 `rtk gain --all --format json` 的 `summary` 读取）
 
 ## 界面入口
@@ -62,7 +62,7 @@ Host 半（`lib/index.js`）在 `webServer` 上注册两个精确 POST 路由，
 
 - `package.json` 的 `repository` 指向 <https://github.com/Blackcat-guo/local-rtk>，仓库 `origin` 保持为同一地址；本插件不实现、也不声称任何上游自动检查更新能力。
 - 插件的更新能力由 DSH 插件管理器决定：只有以 `github:Blackcat-guo/local-rtk#<40 位完整 commit>` 安装的依赖会被归类为 `git` 更新来源（即 DSH 的 git 更新渠道），之后需由用户手动触发更新；`branch`/`tag`/版本范围/本地链接安装不会被自动更新。
-- 发布与升级：v0.3.0 已提交并推送到 <https://github.com/Blackcat-guo/local-rtk> 的 `main`。当前交付实例已由 DSH 官方插件管理器按固定到 GitHub 完整 commit 的依赖安装并加载，不是 `link:` 本地符号链接。安装或升级时，把 `github:Blackcat-guo/local-rtk#<目标提交的 40 位完整 commit>` 交给 DSH 插件管理；更新由用户手动触发并指向新的目标提交。仅推送新 commit 到 `main` 不会让已安装的旧 pin 自动升级，`branch`/`tag`/版本范围/本地链接安装也不会进入自动更新渠道。
+- 发布与升级：v0.3.1 已提交并推送到 <https://github.com/Blackcat-guo/local-rtk> 的 `main`（适配 DSH 0.4：`connection:authentication` 服务键与放宽的 `engines.dsh`）。当前交付实例已由 DSH 官方插件管理器按固定到 GitHub 完整 commit 的依赖安装并加载，不是 `link:` 本地符号链接。安装或升级时，把 `github:Blackcat-guo/local-rtk#<目标提交的 40 位完整 commit>` 交给 DSH 插件管理；更新由用户手动触发并指向新的目标提交。仅推送新 commit 到 `main` 不会让已安装的旧 pin 自动升级，`branch`/`tag`/版本范围/本地链接安装也不会进入自动更新渠道。
 - 插件不会自行改 DSH 安装目录、不会申请版本豁免、不依赖 `dshGo`。
 
 ## 测试

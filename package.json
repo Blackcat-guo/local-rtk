@@ -1,6 +1,6 @@
 {
   "name": "local-rtk",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "description": "RTK status and token-savings panel for DSH Desktop, backed by the local rtk CLI.",
   "type": "module",
@@ -20,7 +20,7 @@
     "README.md"
   ],
   "engines": {
-    "dsh": "^0.3.0-rc.4"
+    "dsh": ">=0.3.0-rc.4 <0.5.0-0"
   },
   "dsh": {
     "bundle": {
